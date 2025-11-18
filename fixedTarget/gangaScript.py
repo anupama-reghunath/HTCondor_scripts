@@ -12,4 +12,6 @@ j.outputfiles = [LocalFile('*.root')]
 j.backend = Condor()
 j.backend.cdf_options['+MaxRuntime'] = '1000'
 j.comment = f'{evtsPerJob} events in each of {nSJ} subjobs'
+cc = CustomChecker(module = 'postprocessor.py')
+j.postprocessors.append(cc)
 j.submit()
